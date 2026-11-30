@@ -36,7 +36,7 @@ Entender → Planejar → Dividir em rodadas → Validar com você
 10. **Git desde o início.** Antes da primeira rodada, a skill verifica se o diretório é um repositório Git e recomenda inicializá-lo se não for. Se você recusar, ela explica os riscos (não poder voltar a uma rodada anterior, perder funcionalidades) e pede confirmação.
 11. **Testes e commit a cada rodada.** Toda rodada termina com os comandos de teste para você executar e verificar a funcionalidade. Depois da verificação, a skill sugere um commit com mensagem proposta e só o executa com a sua autorização.
 12. **README do projeto.** Se o projeto não tiver README, a skill cria um README curto com contexto, instalação, execução e preparação do ambiente de desenvolvimento. Se já existir, ela pede uma vez a sua autorização para atualizá-lo a cada rodada, seguindo o estilo que já existe nele.
-13. **Padrões de código configuráveis.** A skill tem opiniões próprias sobre código (SOLID, DRY, sem dados hard-coded, legibilidade). Logo no início, ela pergunta se você quer usar esses padrões ou indicar um caminho com os padrões da sua equipe ou empresa. Veja [Padrões de código próprios](#padrões-de-código-próprios).
+13. **Padrões de código configuráveis.** A skill tem opiniões próprias sobre código (SOLID, DRY, sem dados hard-coded, legibilidade). Logo no início, ela pergunta se você quer usar esses padrões ou indicar um caminho com os padrões da sua equipe ou empresa. Veja [Padrões de código](#padrões-de-código).
 14. **Aprendizado registrado.** Plano, decisões e aprendizados ficam em `docs/rodadas/plano.md`, o que também permite retomar o trabalho em outra sessão.
 
 ## Como usar
@@ -57,27 +57,54 @@ Use a skill rodadas para implementar a spec em docs/specs/checkout.md
 
 Para apenas entender um projeto existente, sem alterar código, use a skill [`entender`](../entender/README.md). Ela gera um quick setup (como instalar e subir a aplicação) ou explica um fluxo ou camada específica com leitura mínima de código.
 
-## Padrões de código próprios
+## Padrões de código
 
-Por padrão, a skill segue as boas práticas descritas em [references/analise-critica.md](references/analise-critica.md). Se a sua equipe ou empresa tiver padrões próprios, informe o caminho deles na pergunta inicial ou já no pedido:
+### Conjunto mínimo da skill
+
+A skill traz um conjunto mínimo de padrões de código, usado para escrever o código e na análise crítica de cada rodada. Ele está em [references/analise-critica.md](references/analise-critica.md) e cobre:
+
+| Padrão | O que verifica |
+|--------|----------------|
+| Separação de responsabilidades | Cada arquivo ou função tem um único motivo para mudar. |
+| SOLID | Os cinco princípios de design orientado a objetos, aplicados com bom senso. |
+| DRY | Lógica, validações e constantes não se repetem. |
+| Legibilidade | Nomes claros, fluxo fácil de seguir, comentários que explicam o porquê. |
+| Manutenção | Baixo acoplamento, testes do comportamento principal, erros tratados. |
+| Dados hard-coded | Valores fixos no código que deveriam estar em configuração, constante ou banco. |
+| Boas práticas gerais | Segurança básica, acessibilidade, performance óbvia, dependências desnecessárias. |
+
+Esse conjunto é propositalmente mínimo. Ele serve como base para quem não tem padrões próprios, e não substitui o guia de estilo de uma equipe.
+
+### Padrão externo junto com a skill
+
+Se a sua equipe ou empresa já tem padrões de desenvolvimento, eles podem ser usados junto com a skill. Informe o caminho na pergunta inicial ou já no pedido:
 
 ```
 /rodadas Implementar a spec em docs/specs/checkout.md. Padrões de código em ~/empresa/padroes/
 ```
 
-O caminho pode ser um arquivo, uma pasta de `.md` (inclusive uma pasta de skills) ou o `AGENTS.md` de outro repositório. Há dois modos de uso:
+O caminho pode apontar para:
+- um arquivo (`.md`, `.txt`, guia de estilo);
+- uma pasta de `.md`, inclusive uma pasta com outras skills de padrões de código;
+- o `AGENTS.md`, `CLAUDE.md` ou `CONTRIBUTING.md` de outro repositório.
+
+A skill lê o padrão externo antes do plano e mostra um resumo das regras principais para você confirmar. A partir daí, o padrão externo vale na escrita do código, na análise crítica e na verificação dos acordos, e cada problema apontado indica de qual padrão veio a regra.
+
+Há dois modos de uso:
 
 | Modo | Comportamento |
 |------|---------------|
-| Complementar (recomendado) | Os seus padrões prevalecem, e os da skill cobrem o que eles não tratam. |
-| Substituir | Somente os seus padrões são usados. |
+| Complementar (recomendado) | O padrão externo prevalece, e o conjunto mínimo da skill cobre o que ele não trata. |
+| Substituir | Somente o padrão externo é usado. |
 
 Quando duas regras tratam do mesmo assunto, vale esta ordem:
 
 1. acordos das rodadas;
-2. seus padrões;
+2. padrão externo;
 3. convenções do projeto (`AGENTS.md`, linters);
-4. padrões da skill.
+4. conjunto mínimo da skill.
+
+Se o padrão externo entrar em conflito com as convenções do projeto, a skill não escolhe sozinha: ela pergunta qual vale.
 
 ## Estrutura
 
