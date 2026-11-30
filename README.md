@@ -49,18 +49,40 @@ Estas skills pausam para perguntar e esperam a sua revisão. **Não servem para 
 
 ## Instalação
 
-As skills seguem o formato Agent Skills: uma pasta com um `SKILL.md`. Os exemplos abaixo são para o Claude Code.
+As skills seguem o formato Agent Skills (uma pasta com um `SKILL.md`) e podem ser instaladas pela CLI [`skills`](https://skills.sh/), sem clonar o repositório.
+
+```bash
+# Ver as skills disponíveis neste repositório
+npx skills add Fborges28/skills --list
+
+# Instalar
+npx skills add Fborges28/skills
+```
+
+Para ver todas as opções de instalação, como escolher uma skill específica ou o agente de destino, use `npx skills add --help`.
+
+### Atualizar
+
+```bash
+npx skills check    # verifica se há atualizações
+npx skills update   # atualiza as skills instaladas
+```
+
+### Para quem desenvolve as skills
+
+Se você vai editar as skills, clone o repositório e use links simbólicos. Assim, cada alteração vale imediatamente, sem reinstalar. O exemplo abaixo é para o Claude Code.
 
 ```bash
 git clone https://github.com/Fborges28/skills.git
 cd skills
 
-# Instalação para o seu usuário (todas as sessões)
 ln -s "$PWD/rodadas"  ~/.claude/skills/rodadas
 ln -s "$PWD/entender" ~/.claude/skills/entender
 ```
 
-Para instalar em um projeto específico, use `.claude/skills/` dentro do projeto em vez de `~/.claude/skills/`. Com link simbólico, um `git pull` neste repositório atualiza as skills instaladas.
+Para instalar em um projeto específico, use `.claude/skills/` dentro do projeto em vez de `~/.claude/skills/`.
+
+Não combine os dois métodos para a mesma skill. Links manuais com o mesmo nome entram em conflito com a instalação pela CLI.
 
 ## Estrutura
 
