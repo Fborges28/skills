@@ -84,6 +84,58 @@ Para instalar em um projeto específico, use `.claude/skills/` dentro do projeto
 
 Não combine os dois métodos para a mesma skill. Links manuais com o mesmo nome entram em conflito com a instalação pela CLI.
 
+## Uso com outros agentes
+
+As skills seguem o padrão aberto Agent Skills e funcionam também no **Gemini CLI** (Google) e no **Codex** (OpenAI). Os dois leem a pasta `.agents/skills/`, um diretório compartilhado entre agentes.
+
+### Instalação pela CLI
+
+Use a opção `-a` (ou `--agent`) para escolher o agente de destino:
+
+```bash
+npx skills add Fborges28/skills -a gemini-cli
+npx skills add Fborges28/skills -a codex
+
+# Mais de um agente de uma vez
+npx skills add Fborges28/skills -a claude-code -a gemini-cli -a codex
+```
+
+### Instalação manual
+
+| Agente | Pasta do usuário (todas as sessões) | Pasta do projeto |
+|--------|-------------------------------------|------------------|
+| Claude Code | `~/.claude/skills/` | `.claude/skills/` |
+| Gemini CLI | `~/.gemini/skills/` ou `~/.agents/skills/` | `.gemini/skills/` ou `.agents/skills/` |
+| Codex | `~/.agents/skills/` | `.agents/skills/` |
+
+Para usar o mesmo clone no Gemini CLI e no Codex, crie os links em `~/.agents/skills/`:
+
+```bash
+mkdir -p ~/.agents/skills
+ln -s "$PWD/rodadas"  ~/.agents/skills/rodadas
+ln -s "$PWD/entender" ~/.agents/skills/entender
+```
+
+No Gemini CLI, também é possível usar `gemini skills link "$PWD"` para criar os links automaticamente.
+
+### Como acionar
+
+| Agente | Verificar se a skill foi encontrada | Acionar |
+|--------|-------------------------------------|---------|
+| Claude Code | `/skills` | `/rodadas <pedido>` ou `/entender <pedido>` |
+| Gemini CLI | `/skills list` | Peça pelo nome: "Use a skill rodadas para implementar este PRD". |
+| Codex | `/skills` | Peça pelo nome: "Use a skill entender para explicar o fluxo de pedidos". |
+
+Os três agentes também acionam a skill automaticamente quando o pedido corresponde à descrição dela, por exemplo "estou começando neste projeto, como subo a aplicação?".
+
+### Diferenças de comportamento
+
+- **Seletores de opções:** as skills usam a ferramenta de perguntas do agente quando ela existe. Sem essa ferramenta, as mesmas perguntas aparecem como listas numeradas, e você responde no formato `1a, 2b`.
+- **`allowed-tools`:** o campo do `SKILL.md` que limita as ferramentas é específico do Claude Code. Os outros agentes o ignoram e seguem as próprias regras de permissão.
+- **Diagramas:** os diagramas Mermaid da skill `entender` são texto e funcionam em qualquer agente. A visualização depende do editor ou do GitHub.
+
+Os caminhos e comandos de outros agentes mudam com frequência. Em caso de divergência, consulte a documentação oficial do [Gemini CLI](https://geminicli.com/docs/cli/skills/) e do [Codex](https://developers.openai.com/codex/skills).
+
 ## Estrutura
 
 ```

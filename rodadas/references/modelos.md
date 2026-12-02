@@ -14,6 +14,17 @@ Iniciado em: <data>
 ## Objetivo
 <uma frase>
 
+## Idioma
+- Código (identificadores e comentários): <português | inglês>
+- Documentação (README, docs técnicos, commits): <português | inglês>
+- Observação: <ex.: código existente já estava em inglês>
+
+## Testes
+- Unitários: sempre que houver lógica testável
+- Tipos adicionais: <smoke | integração | mutation | nenhum>
+- Frequência: <aplicar a todas as rodadas | perguntar a cada rodada>
+- Ferramentas: <ex.: Vitest, Testcontainers, Stryker>
+
 ## Controle de versão
 - Repositório Git: <sim | inicializado na Rodada 0 | não, por decisão da pessoa em <data>>
 - Riscos aceitos (se sem Git): impossibilidade de retornar a rodadas anteriores e risco de perda de funcionalidades.
@@ -156,10 +167,14 @@ Disponível em: <http://localhost:3000>
 ```
 Resultado esperado: <ex.: status 201 e o JSON da tarefa criada>
 
-**Testes automatizados**
+**Testes automatizados** (inclua apenas os tipos gerados nesta rodada)
 ```bash
-<comando exato, ex.: npm test>
+<unitários, ex.: npm test>
+<smoke, ex.: npm run test:smoke>
+<integração, ex.: npm run test:integration>
+<mutation, ex.: npx stryker run --mutate "src/services/task.service.ts">
 ```
+Score de mutação: <percentual, se houver mutation tests>
 
 **Verificação manual**
 1. <passo>: <resultado esperado>

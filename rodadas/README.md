@@ -32,13 +32,17 @@ A skill traz um conjunto mínimo de padrões de código, usado para escrever o c
 
 | Padrão | O que verifica |
 |--------|----------------|
-| Separação de responsabilidades | Cada arquivo ou função tem um único motivo para mudar. |
+| Separação de responsabilidades | Cada arquivo ou módulo tem um único motivo para mudar. |
+| Funções enxutas | Cada método resolve uma única tarefa e é fácil de testar de forma unitária, sem fragmentar o código em métodos triviais. |
+| Guard clauses e early returns | Verificações no início da função com retorno antecipado, em vez de `if/else` aninhados. |
 | SOLID | Os cinco princípios de design orientado a objetos, aplicados com bom senso. |
+| Baixo acoplamento | Módulos dependem pouco uns dos outros e, quando dependem, por meio de interfaces. |
 | DRY | Lógica, validações e constantes não se repetem. |
-| Legibilidade | Nomes claros, fluxo fácil de seguir, comentários que explicam o porquê. |
-| Manutenção | Baixo acoplamento, testes do comportamento principal, erros tratados. |
-| Dados hard-coded | Valores fixos no código que deveriam estar em configuração, constante ou banco. |
-| Boas práticas gerais | Segurança básica, acessibilidade, performance óbvia, dependências desnecessárias. |
+| Nomes semânticos | Nomes ligados ao problema resolvido e nenhuma variável de uma única letra. |
+| Comentários objetivos | Apenas uso do método, parâmetros e exemplos de retorno, em blocos de até 10 linhas. |
+| Dados fixos e magic numbers | Valores fixos em configuração, enums ou constantes nomeadas, nunca números ou textos soltos no código. |
+| Algoritmos adequados | Percurso de árvores com o algoritmo certo, para reduzir a complexidade ciclomática. |
+| Manutenção e boas práticas gerais | Testes, tratamento de erros, segurança básica, acessibilidade, performance óbvia e dependências desnecessárias. |
 
 Esse conjunto é propositalmente mínimo. Ele serve como base para quem não tem padrões próprios, e não substitui o guia de estilo de uma equipe.
 
@@ -84,10 +88,12 @@ Se o padrão externo entrar em conflito com as convenções do projeto, a skill 
 7. **Acordos acumulados.** Tudo que você decide ao fim de uma rodada (melhorias aceitas, sugestões recusadas de propósito, preferências) vira um **acordo** em `docs/rodadas/acordos.md`. Toda rodada seguinte relê esses acordos antes de escrever código, diz quais está aplicando, e a análise crítica confere se foram respeitados. Assim o que você ensinou na rodada 1 já vale na rodada 2.
 8. **Consistência dos acordos.** A cada rodada, todos os acordos ativos são comparados entre si e com o `AGENTS.md`/`CLAUDE.md`, em busca de contradições, sobreposições, ambiguidades e regras obsoletas. O resultado é sempre apresentado, mesmo quando não há inconsistências.
 9. **Comunicação formal e enxuta.** Todo texto devolvido ao usuário, inclusive os acordos, usa registro formal e parágrafos de no máximo 2 frases. Termos técnicos recebem uma definição mínima na primeira aparição.
-10. **Git desde o início.** Antes da primeira rodada, a skill verifica se o diretório é um repositório Git e recomenda inicializá-lo se não for. Se você recusar, ela explica os riscos (não poder voltar a uma rodada anterior, perder funcionalidades) e pede confirmação.
-11. **Testes e commit a cada rodada.** Toda rodada termina com os comandos de teste para você executar e verificar a funcionalidade. Depois da verificação, a skill sugere um commit com mensagem proposta e só o executa com a sua autorização.
-12. **README do projeto.** Se o projeto não tiver README, a skill cria um README curto com contexto, instalação, execução e preparação do ambiente de desenvolvimento. Se já existir, ela pede uma vez a sua autorização para atualizá-lo a cada rodada, seguindo o estilo que já existe nele.
-13. **Aprendizado registrado.** Plano, decisões e aprendizados ficam em `docs/rodadas/plano.md`, o que também permite retomar o trabalho em outra sessão.
+10. **Idioma definido logo no início.** A primeira pergunta da skill é em qual idioma escrever o código (nomes e comentários) e a documentação (README, docs, commits): português ou inglês. Em projetos existentes, ela recomenda o idioma que o projeto já usa.
+11. **Git desde o início.** Antes da primeira rodada, a skill verifica se o diretório é um repositório Git e recomenda inicializá-lo se não for. Se você recusar, ela explica os riscos (não poder voltar a uma rodada anterior, perder funcionalidades) e pede confirmação.
+12. **Tipos de teste à sua escolha.** Além dos testes unitários, a skill pergunta se você quer smoke tests, testes de integração ou mutation tests, e se essa escolha vale para todas as rodadas ou deve ser perguntada a cada rodada.
+13. **Testes e commit a cada rodada.** Toda rodada termina com os comandos de teste para você executar e verificar a funcionalidade. Depois da verificação, a skill sugere um commit com mensagem proposta e só o executa com a sua autorização.
+14. **README do projeto.** Se o projeto não tiver README, a skill cria um README curto com contexto, instalação, execução e preparação do ambiente de desenvolvimento. Se já existir, ela pede uma vez a sua autorização para atualizá-lo a cada rodada, seguindo o estilo que já existe nele.
+15. **Aprendizado registrado.** Plano, decisões e aprendizados ficam em `docs/rodadas/plano.md`, o que também permite retomar o trabalho em outra sessão.
 
 ## Como usar
 

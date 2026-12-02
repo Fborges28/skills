@@ -38,7 +38,10 @@ Vale para todo texto que retorna à pessoa.
 
 ## Seletor inicial
 
-Apresente um seletor (cabeçalho `Entender`) com a pergunta "O que você deseja entender neste projeto?":
+O seletor inicial tem duas perguntas, apresentadas em uma única chamada da ferramenta de pergunta: **foco** e **idioma**.
+
+**Pergunta 1 · Foco** (cabeçalho `Entender`)
+"O que você deseja entender neste projeto?"
 
 | Opção | Descrição |
 |-------|-----------|
@@ -47,8 +50,24 @@ Apresente um seletor (cabeçalho `Entender`) com a pergunta "O que você deseja 
 | Uma camada técnica | Banco de dados, back-end, integrações ou dependências. |
 | Outra dúvida pontual | Descreva a dúvida no campo de texto livre. |
 
-- Se o pedido inicial já deixar claro o foco, pule o seletor.
-- Sem ferramenta de pergunta, apresente as opções como lista numerada em texto.
+**Pergunta 2 · Idioma** (cabeçalho `Idioma`)
+"Em qual idioma o resultado deve ser gerado (quick setup, explicação, rótulos dos diagramas e arquivos salvos)?"
+- Português
+- Inglês
+
+Regras do seletor:
+- Se o pedido inicial já deixar claro o foco, omita a Pergunta 1. A Pergunta 2 é sempre feita, exceto se a pessoa já tiver informado o idioma no pedido.
+- Sem ferramenta de pergunta, apresente as opções como listas numeradas em texto.
+
+### Regras de idioma
+
+- **Recomendação:** se houver README, leia apenas o seu início para identificar o idioma do projeto. Coloque esse idioma como primeira opção, marcada como recomendada. Sem README, apresente as opções sem recomendação.
+- **Abrangência:** o idioma escolhido vale para o conteúdo entregue: quick setup, explicações, títulos de seção, rótulos dos diagramas e arquivos salvos em `docs/`.
+- **Nomes do código não são traduzidos.** Nomes de arquivos, classes, métodos e variáveis citados permanecem como estão no código.
+- **Fora da escolha:** as mensagens de conversa (perguntas, seletores e avisos) seguem o idioma da conversa.
+- **README existente** em idioma diferente do escolhido: ao oferecer "Atualizar o README existente", pergunte qual idioma prevalece no README.
+- **Padrão de comunicação:** o conteúdo em inglês segue o mesmo padrão, ou seja, registro formal, parágrafos de até 2 frases e termos técnicos definidos.
+- **Mesma sessão:** a escolha vale para as perguntas seguintes ("Aprofundar", "Entender outra parte") e não é repetida.
 
 ## A. Quick setup
 

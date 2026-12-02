@@ -95,7 +95,7 @@ Regras adicionais:
 ### Aplicação
 
 - **Fase 5:** o código segue os padrões ativos.
-- **Fase 7:** a análise crítica usa os padrões ativos como checklist. No modo substituir, os itens 1 a 7 de `analise-critica.md` são ignorados, mas o formato dos achados é mantido.
+- **Fase 7:** a análise crítica usa os padrões ativos como checklist. No modo substituir, os itens 1 a 10 de `analise-critica.md` são ignorados, mas o formato dos achados é mantido.
 - **Achados:** cada achado indica a fonte da regra (ex.: "Padrão da empresa, seção Nomenclatura" ou "Padrão da skill, DRY").
 - **Consistência:** a verificação de consistência dos acordos inclui os padrões informados pela pessoa.
 
@@ -140,6 +140,32 @@ Fase 9  Encerrar        → resumo final do que foi construído e aprendido
   - **Codebase existente:** explore a estrutura, as convenções e os arquivos ligados ao pedido. Liste os arquivos que provavelmente serão criados, alterados ou removidos.
   - **Projeto novo:** liste os passos necessários (ambiente, dependências, escolha de stack, estrutura de pastas, origem do conteúdo, deploy, etc.).
 - Se o pedido for ambíguo a ponto de impedir um plano, faça até 3 perguntas objetivas antes de planejar.
+
+#### Idioma do código e da documentação
+
+Esta é a **primeira pergunta** da skill, antes das demais verificações. Use a ferramenta de pergunta com duas perguntas em uma única chamada:
+
+**Pergunta 1 · Código** (cabeçalho `Código`)
+"Em qual idioma o código deve ser escrito (nomes de variáveis, métodos, classes, arquivos e comentários)?"
+- Português
+- Inglês
+
+**Pergunta 2 · Documentação** (cabeçalho `Docs`)
+"Em qual idioma a documentação deve ser escrita (README, documentos técnicos e mensagens de commit)?"
+- Português
+- Inglês
+
+Recomendação:
+- **Codebase existente:** antes de perguntar, verifique por amostragem (poucos arquivos) qual idioma já é usado no código e no README. Coloque esse idioma como primeira opção, marcada como recomendada, e informe o motivo.
+- **Projeto novo:** apresente as opções sem recomendação.
+
+Regras:
+- **Abrangência:** o idioma escolhido vale para tudo o que a skill gerar no projeto. Isso inclui os exemplos dos padrões de código, como `MAX_TENTATIVAS` ou `MAX_RETRIES`, conforme o idioma.
+- **Não misture idiomas** em identificadores do mesmo projeto. Se o código existente usa um idioma diferente do escolhido, informe que o projeto ficará com dois idiomas e peça confirmação.
+- **README existente** em idioma diferente do escolhido para a documentação: pergunte qual idioma prevalece no README.
+- **Fora da escolha:** a comunicação com a pessoa e os arquivos de trabalho da skill (`docs/rodadas/plano.md` e `acordos.md`) seguem o idioma da conversa.
+- **Padrão de comunicação:** documentação em inglês segue o mesmo padrão, ou seja, registro formal, parágrafos de até 2 frases e termos técnicos definidos.
+- **Registro:** salve a escolha no `plano.md`, seção "Idioma", e registre-a como acordo.
 
 #### Verificação de controle de versão
 
@@ -197,7 +223,7 @@ Regras para montar as rodadas:
 - Cada rodada entrega **uma funcionalidade** que a pessoa consegue verificar ("a listagem de posts aparece na home", "o formulário salva no banco").
 - Em projeto novo, é permitida uma **Rodada 0: fundação** (ambiente, dependências, estrutura). Ela também precisa de algo verificável, por exemplo "o servidor de desenvolvimento sobe e mostra uma página em branco".
 - A Rodada 0 inclui a inicialização do repositório Git e do `.gitignore` (lista de arquivos que o Git deve ignorar), caso a pessoa tenha aceitado essa recomendação.
-- A Rodada 0 também configura a forma de executar testes do projeto, para que toda rodada seguinte possa ser verificada.
+- A Rodada 0 também configura a forma de executar testes do projeto, para que toda rodada seguinte possa ser verificada, incluindo as ferramentas dos tipos de teste escolhidos na Fase 4.
 - A Rodada 0 cria o `README.md` quando ele não existir, com os passos para instalar, executar e reproduzir o ambiente de desenvolvimento.
 - Mire em rodadas **pequenas o bastante para revisar em uma sentada**: como referência, até ~8 arquivos alterados por rodada. Se passar disso, divida.
 - Ordene por dependência: o que é base vem antes.
@@ -211,12 +237,47 @@ Regras para montar as rodadas:
 4. Feche as **decisões em aberto** de cada rodada (a pessoa escolhe ou aceita a recomendação).
 5. Salve o plano aprovado em `docs/rodadas/plano.md` (ou no local que o projeto já usar para docs). Esse arquivo é a fonte da verdade durante a execução.
 6. Crie `docs/rodadas/acordos.md` já com as escolhas feitas nas decisões em aberto que afetam **como** o código é escrito (ex.: estratégia de estilos, padrão de testes).
+7. Defina os [tipos de testes automatizados](#tipos-de-testes-automatizados) antes da primeira rodada.
 
 Só siga para a Fase 5 depois de um "ok" explícito.
+
+#### Tipos de testes automatizados
+
+Testes unitários (testes isolados de uma única função ou classe) são o padrão da skill e acompanham toda rodada que tenha lógica testável. Os demais tipos são opcionais e dependem da escolha da pessoa.
+
+Use a ferramenta de pergunta com duas perguntas em uma única chamada:
+
+**Pergunta 1 · Tipos de teste** (cabeçalho `Testes`, seleção múltipla)
+"Além dos testes unitários, quais tipos de teste devem ser gerados?"
+
+| Opção | Descrição |
+|-------|-----------|
+| Smoke tests | Verificação rápida de que a aplicação sobe e as funcionalidades críticas respondem. |
+| Testes de integração | Verificam módulos funcionando juntos, com dependências reais ou simuladas (banco, APIs, filas). |
+| Mutation tests | Alteram o código automaticamente para verificar se os testes existentes detectam a mudança. Medem a qualidade dos testes, mas são mais lentos. |
+| Somente unitários | Nenhum tipo adicional. |
+
+**Pergunta 2 · Abrangência** (cabeçalho `Frequência`)
+"Esta escolha vale para todas as rodadas?"
+
+| Opção | Comportamento |
+|-------|---------------|
+| Aplicar a todas as rodadas | A escolha vira acordo e não é perguntada novamente. |
+| Perguntar a cada rodada | A Pergunta 1 é repetida no início de cada rodada (Fase 5). |
+
+Regras:
+- **Seleção contraditória:** se "Somente unitários" for marcado junto com outro tipo, pergunte qual escolha vale.
+- **Ferramentas:** cada tipo escolhido pode exigir ferramentas novas, como Stryker (JavaScript/TypeScript), PIT (Java) ou mutmut (Python) para mutation tests, ou Testcontainers (containers descartáveis para testes) para integração. Essas ferramentas entram nas **decisões em aberto**, com recomendação, e são instaladas somente com aprovação.
+- **Configuração:** em projeto novo, a Rodada 0 configura as ferramentas escolhidas. Em codebase existente, a configuração entra na primeira rodada que precisar delas.
+- **Tamanho da rodada:** arquivos de teste contam no limite de referência de ~8 arquivos por rodada. Se os testes extras estourarem o limite, informe e proponha dividir a rodada.
+- **Mutation tests:** por serem lentos, restrinja a execução aos arquivos alterados na rodada quando a ferramenta permitir.
+- **Registro:** salve a escolha no `plano.md`, seção "Testes". Se a escolha for "Aplicar a todas as rodadas", registre-a também como acordo.
+- **Mudança de ideia:** a pessoa pode alterar a escolha em qualquer rodada. Atualize o acordo e o plano.
 
 ### Fase 5: Executar a rodada
 
 - **Antes de escrever código, releia `docs/rodadas/acordos.md`.** Isso é obrigatório em toda rodada, mesmo na mesma sessão.
+- **Testes por rodada:** se a pessoa escolheu "Perguntar a cada rodada" em [Tipos de testes automatizados](#tipos-de-testes-automatizados), repita a Pergunta 1 agora. Inclua a opção de passar a aplicar a escolha a todas as rodadas seguintes.
 - Considere os padrões de código ativos, respeitando a [ordem de precedência](#ordem-de-precedencia).
 - Anuncie a rodada: número, funcionalidade, arquivos previstos e **quais acordos se aplicam a ela** (ex.: "Serão seguidos A2 (componentes não fazem fetch) e A5 (textos em arquivos de i18n)").
 - Implemente **somente** o escopo da rodada, seguindo os acordos.
@@ -238,7 +299,7 @@ Use o modelo de [relatório de rodada](references/modelos.md#relatorio-de-rodada
    - **Variáveis de ambiente:** nome, finalidade e valor de exemplo de cada variável necessária. Nunca exponha segredos reais; use valores fictícios ou indique de onde obtê-los.
    - **Execução:** os comandos exatos, com parâmetros e flags, para instalar dependências novas e iniciar a aplicação. Informe a URL ou a porta onde ela fica disponível.
    - **Exercitar a funcionalidade:** um exemplo concreto de uso do que foi entregue, como uma chamada `curl`, uma página a abrir ou um comando de CLI (interface de linha de comando), com o resultado esperado.
-   - **Testes automatizados:** os comandos exatos, prontos para copiar.
+   - **Testes automatizados:** os comandos exatos, prontos para copiar, separados por tipo (unitários, smoke, integração, mutation) conforme os tipos gerados na rodada. Para mutation tests, informe também o score de mutação (percentual de alterações detectadas pelos testes) obtido.
    - **Verificação manual:** os passos e o resultado esperado de cada um.
    - Se a rodada não alterou a forma de executar, repita os comandos mesmo assim. O relatório deve ser autossuficiente.
 7. **Pontos de atenção para sua revisão:** trechos que merecem olhar cuidadoso (decisões não óbvias, riscos, limitações, código provisório). Após esta seção, apresente o seletor de encerramento.

@@ -33,6 +33,8 @@ Instale a pasta `entender/` no diretório de skills do seu agente (no Claude Cod
 - **Quick setup:** o mesmo formato enxuto do README que a skill `rodadas` gera, com uma seção final de lacunas (o que não foi possível descobrir pelos arquivos). Você escolhe se quer salvar em `docs/quick-setup.md`, atualizar o README ou não salvar.
 - **Fluxo ou camada:** um resumo curto, o passo a passo com links para arquivo e linha, os termos técnicos explicados, os arquivos lidos e o que ficou de fora. Você pode salvar em `docs/entendimento/<tema>.md`.
 
+Logo no início, junto com a pergunta sobre o que você quer entender, a skill pergunta o idioma do resultado: português ou inglês. Se o projeto tiver README, ela recomenda o idioma dele. Nomes de arquivos, classes e métodos citados nunca são traduzidos.
+
 Toda resposta termina com a pergunta "Deseja salvar este resultado em arquivo?", sem exceção. O arquivo salvo registra a data, a pergunta original e os arquivos lidos, para você saber depois se a explicação ficou desatualizada.
 
 ## Diagramas

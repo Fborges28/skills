@@ -23,7 +23,7 @@ Se a pergunta combinar dois tipos, use o diagrama do tipo principal e ofereça o
 - **Somente o que foi lido.** Cada elemento do diagrama corresponde a um arquivo, função, tabela ou serviço efetivamente encontrado. Nunca invente componentes.
 - **Inferências marcadas.** Elementos deduzidos de configuração, sem confirmação no código, recebem o sufixo `(inferido)`.
 - **Tamanho máximo.** Até 15 nós, participantes ou entidades. Se o fluxo for maior, agrupe etapas e ofereça aprofundar um trecho.
-- **Rótulos em português**, curtos, com o nome técnico entre parênteses quando ajudar a localizar no código. Exemplo: `Valida pedido (OrderValidator)`.
+- **Rótulos no idioma escolhido** no seletor inicial, curtos, com o nome técnico entre parênteses quando ajudar a localizar no código. Exemplo: `Valida pedido (OrderValidator)`.
 - **Aspas em rótulos.** Em `flowchart`, rótulos com parênteses, acentos, dois-pontos ou barras ficam entre aspas duplas (ex.: `A["Valida pedido (OrderValidator)"]`). Sem aspas, o Mermaid falha ao renderizar.
 - **Legenda.** Antes do diagrama, escreva uma frase dizendo o tipo e como lê-lo. Exemplo: "Diagrama de sequência: cada seta é uma chamada, lida de cima para baixo na ordem em que ocorre."
 - **Diagrama trivial.** Com menos de 3 elementos, omita o diagrama e informe que o fluxo é linear.
